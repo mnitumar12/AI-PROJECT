@@ -14,3 +14,139 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app-shell{max-w
 .sos-alert{display:flex;gap:13px;background:#2b1b29;border:1px solid #70404c;border-radius:14px;padding:16px;margin-bottom:26px}.sos-alert>span{width:27px;height:27px;flex:0 0 27px;border-radius:50%;display:grid;place-items:center;background:#713746;color:#fff;font-weight:900}.sos-alert b{font-size:13px}.sos-alert p{font-size:11px;color:#c4aab5;line-height:1.5;margin:5px 0 0}.sos-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sos-option{display:flex;align-items:center;gap:12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;color:var(--text);font-size:12px}.sos-option:hover{border-color:#5b9d9a}.sos-option>span{font-size:20px}.sos-option i{margin-left:auto;color:var(--mint);font-style:normal}.sos-advice h3{margin-top:0}.sos-advice ol{padding-left:20px;line-height:1.8}.sos-advice li{padding-left:4px;margin:5px 0}
 @media(max-width:900px){.app-shell{grid-template-columns:210px 1fr}.main-area{padding:0 25px 40px}.welcome-panel{padding:30px}.shield-art{width:160px}.shield-ring{width:125px;height:125px}}
 @media(max-width:650px){.app-shell{display:block;padding-bottom:75px}.sidebar{display:none}.main-area{padding:0 17px 35px}.topbar{height:78px;margin-bottom:20px}.top-title{font-size:12px}.status-chip{display:none}.welcome-panel{padding:25px 22px;min-height:260px}.welcome-copy{max-width:100%}.welcome-copy h1{font-size:32px}.welcome-copy p{font-size:12px;max-width:290px}.shield-art{display:none}.tool-grid{gap:9px}.tool-card{min-height:145px;padding:15px}.tool-desc{font-size:10px}.section-heading{margin-top:27px}.page-heading h1{font-size:28px}.content-card{padding:16px}.sos-options{grid-template-columns:1fr}.bottom-tip{font-size:10px}}
+
+/* =================================
+   QALQAN — INTERFACE ENHANCEMENTS
+================================= */
+
+/* Smooth interactions */
+button,
+.tool-card,
+.nav-link,
+.sos-option {
+  transition: all 0.22s ease;
+}
+
+/* Better focus accessibility */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+/* Better cards */
+.tool-card {
+  overflow: hidden;
+}
+
+.tool-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    #ffffff08,
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+}
+
+.tool-card:hover::before {
+  transform: translateX(100%);
+}
+
+/* Better buttons */
+.primary-btn:active,
+.ghost-btn:active {
+  transform: scale(0.97);
+}
+
+/* Better input fields */
+.content-card textarea::placeholder,
+.content-card input::placeholder {
+  color: #687b96;
+}
+
+.content-card textarea:focus,
+.content-card input:focus {
+  background: #0e192a;
+}
+
+/* Better result appearance */
+.result-panel {
+  animation: resultAppear 0.3s ease;
+}
+
+@keyframes resultAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Better SOS interactions */
+.sos-option {
+  min-height: 65px;
+}
+
+.sos-option:hover {
+  transform: translateX(4px);
+  background: #17283d;
+}
+
+/* Better scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30435d;
+  border-radius: 10px;
+}
+
+/* Mobile improvements */
+@media (max-width: 650px) {
+  .tool-card:hover {
+    transform: none;
+  }
+
+  .welcome-panel {
+    border-radius: 17px;
+  }
+
+  .content-card {
+    border-radius: 14px;
+  }
+
+  .primary-btn {
+    min-height: 44px;
+  }
+
+  .page-heading p {
+    font-size: 13px;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
