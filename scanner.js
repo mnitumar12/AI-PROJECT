@@ -1,0 +1,18 @@
+(() => {
+ const rules = [
+  {id:"code",words:["sms код","смс код","кодты жібер","кодты айт","бір реттік код","код подтверждения","смс-код","сообщите код","send the code","verification code","one-time code"],reason:{kk:"Бір реттік кодты сұрау аккаунтқа немесе ақшаға қол жеткізу әрекеті болуы мүмкін.",ru:"Запрос одноразового кода может быть попыткой получить доступ к аккаунту или деньгам.",en:"A request for a one-time code may be an attempt to access an account or funds."}},
+  {id:"urgency",words:["дереу","қазір төле","шұғыл","соңғы мүмкіндік","срочно","немедленно","последний шанс","действуйте сейчас","urgent","immediately","act now","final warning"],reason:{kk:"Асығыс әрекет етуге қысым жасау — күмәнді белгі.",ru:"Давление с требованием срочно действовать — подозрительный признак.",en:"Pressure to act immediately is a suspicious indicator."}},
+  {id:"bank",words:["картаңыз бұғаттал","карта заблокирована","счёт заблокирован","банк қауіпсіздік","служба безопасности банка","account blocked","card blocked","bank security"],reason:{kk:"Банк атынан қорқыту немесе бұғаттау туралы мәлімдеу кездесуі мүмкін.",ru:"Сообщение может запугивать блокировкой или выдавать себя за банк.",en:"The message may impersonate a bank or threaten account blocking."}},
+  {id:"prize",words:["ұтып алдың","сыйлық ұтып","жүлде","вы выиграли","получите приз","подарок","you won","claim your prize","free reward"],reason:{kk:"Күтпеген ұтыс немесе сыйлық туралы уәде алдау тәсілі болуы мүмкін.",ru:"Неожиданный выигрыш или подарок может быть приманкой.",en:"An unexpected prize or gift may be a lure."}},
+  {id:"money",words:["ақша аудар","переведите деньги","оплатите комиссию","предоплата","transfer money","pay a fee","send money"],reason:{kk:"Ақша аударуды немесе алдын ала төлемді талап етуі мүмкін.",ru:"Сообщение может требовать перевод денег или предоплату.",en:"The message may request a money transfer or advance payment."}},
+  {id:"secret",words:["құпиясөз","пароль","карта нөмірі","cvv","cvc","пин-код","password","card number","pin code"],reason:{kk:"Құпия деректерді сұрау — жоғары тәуекел белгісі.",ru:"Запрос конфиденциальных данных — признак высокого риска.",en:"A request for sensitive credentials is a high-risk indicator."}}
+ ];
+ window.QALQAN_SCAN = function(text,lang="kk"){
+  const normalized=text.toLowerCase().replace(/\s+/g," ");
+  const found=rules.filter(r=>r.words.some(w=>normalized.includes(w)));
+  const level=found.length>=3?"high":found.length>=1?"medium":"low";
+  const labels={kk:{high:"Көптеген қауіп индикаторы табылды",medium:"Күмәнді белгілер табылды",low:"Айқын индикатор табылмады",advice:"Сілтемені ашпа, ақша аударма және кодтар мен парольдерді берме. Ақпаратты ұйымның ресми арнасынан тексер.",none:"Қолданылған ережелер бойынша белгілі индикатор табылмады. Бұл хабарламаның қауіпсіз екенін дәлелдемейді."},ru:{high:"Обнаружено несколько индикаторов риска",medium:"Обнаружены подозрительные признаки",low:"Явные индикаторы не обнаружены",advice:"Не открывай ссылки, не переводи деньги и не сообщай коды или пароли. Проверь информацию через официальный канал организации.",none:"По заданным правилам известные индикаторы не найдены. Это не доказывает безопасность сообщения."},en:{high:"Multiple risk indicators detected",medium:"Suspicious indicators detected",low:"No clear indicators detected",advice:"Do not open links, transfer money, or share codes or passwords. Verify through the organization's official channel.",none:"No known indicators were found by these rules. This does not prove the message is safe."}};
+  const l=labels[lang]||labels.kk;
+  return {level,title:l[level],count:found.length,reasons:found.map(r=>r.reason[lang]||r.reason.kk),advice:found.length?l.advice:l.none};
+ };
+})();

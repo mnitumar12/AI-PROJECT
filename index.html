@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="QALQAN — цифрлық қауіпсіздік көмекшісі">
+  <title>QALQAN | Digital Safety</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#" data-go="home"><span class="brand-mark">Q</span><span>QALQAN<small>DIGITAL SAFETY</small></span></a>
+    <div class="side-label" data-i18n="workspace">ЖҰМЫС АЙМАҒЫ</div>
+    <nav class="side-nav">
+      <button class="nav-link active" data-go="home"><span>⌂</span><b data-i18n="navHome">Басты бет</b></button>
+      <button class="nav-link" data-go="scanner"><span>⌕</span><b data-i18n="navScanner">AI Scanner</b></button>
+      <button class="nav-link" data-go="link"><span>↗</span><b data-i18n="navLink">Link Checker</b></button>
+      <button class="nav-link" data-go="screenshot"><span>▧</span><b data-i18n="navScreenshot">Скриншот талдауы</b></button>
+      <button class="nav-link" data-go="sos"><span>✚</span><b data-i18n="navSOS">SOS көмек</b></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="safe-note"><span class="pulse"></span><span data-i18n="privacyNote">Талдау осы құрылғыда орындалады</span></div>
+      <div class="profile-mini"><div class="avatar">Q</div><div><b>QALQAN</b><small data-i18n="demoMode">Демо режим</small></div></div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div><div class="eyebrow" data-i18n="platform">ЦИФРЛЫҚ ҚАУІПСІЗДІК ПЛАТФОРМАСЫ</div><div class="top-title" data-i18n="topTitle">Сенің цифрлық қалқаның.</div></div>
+      <div class="top-actions">
+        <span class="status-chip"><i></i><span data-i18n="prototype">PROTOTYPE</span></span>
+        <select id="languageSelect" aria-label="Language">
+          <option value="kk">ҚАЗ</option><option value="ru">РУС</option><option value="en">ENG</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="page active" id="page-home">
+      <div class="welcome-panel">
+        <div class="welcome-copy"><div class="eyebrow mint" data-i18n="welcomeEyebrow">ҚАУІПСІЗДІК ОСЫНДАН БАСТАЛАДЫ</div>
+          <h1 data-i18n="welcomeTitle">Күмәндансаң —<br>алдымен тексер.</h1>
+          <p data-i18n="welcomeText">Күмәнді хабарламалар мен сілтемелерді тексеріп, цифрлық алаяқтық белгілерін үйрен.</p>
+          <button class="primary-btn" data-go="scanner" data-i18n="startScan">Тексеруді бастау <span>→</span></button>
+        </div>
+        <div class="shield-art"><div class="shield-ring">⬡<strong>✓</strong></div><span>YOUR DIGITAL SHIELD</span></div>
+      </div>
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="toolsEyebrow">ҚҰРАЛДАР</div><h2 data-i18n="toolsTitle">Қауіпсіздік құралдары</h2></div><span class="muted" data-i18n="toolsHint">Таңдап баста</span></div>
+      <div class="tool-grid">
+        <button class="tool-card featured" data-go="scanner"><span class="tool-icon">⌕</span><span class="tool-title">AI Scanner</span><span class="tool-desc" data-i18n="scannerDesc">Хабарламаның күмәнді белгілерін талдау</span><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-go="link"><span class="tool-icon">↗</span><span class="tool-title">Link Checker</span><span class="tool-desc" data-i18n="linkDesc">Сілтеменің құрылымын тексеру</span><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-go="screenshot"><span class="tool-icon">▧</span><span class="tool-title" data-i18n="shotTitle">Screenshot Analysis</span><span class="tool-desc" data-i18n="shotDesc">Хабарлама скриншотын жүктеу</span><span class="card-arrow">↗</span></button>
+        <button class="tool-card danger-card" data-go="sos"><span class="tool-icon">✚</span><span class="tool-title">SOS Assistant</span><span class="tool-desc" data-i18n="sosDesc">Алаяқтыққа тап болғандағы әрекеттер</span><span class="card-arrow">↗</span></button>
+      </div>
+      <div class="bottom-tip"><span>ⓘ</span><p data-i18n="disclaimer">QALQAN — оқу прототипі. Автоматты талдау толық қауіпсіздік кепілдігін бермейді. Күмәнді жағдайды ресми арна арқылы тексер.</p></div>
+    </section>
+
+    <section class="page" id="page-scanner">
+      <div class="page-heading"><div class="eyebrow" data-i18n="scannerEyebrow">MESSAGE INTELLIGENCE</div><h1>AI Scanner</h1><p data-i18n="scannerIntro">Хабарлама мәтінін енгіз. Жүйе ықтимал алаяқтық белгілерін іздейді.</p></div>
+      <div class="content-card">
+        <label for="messageInput" data-i18n="messageLabel">Хабарлама мәтіні</label>
+        <textarea id="messageInput" data-i18n-placeholder="messagePlaceholder" placeholder="Күмәнді хабарламаны осында қой..."></textarea>
+        <div class="field-note" data-i18n="privacyHint">Жеке деректерді, парольдерді немесе банк картасының нөмірін енгізбе.</div>
+        <div class="button-row"><button class="primary-btn" id="scanButton" data-i18n="analyze">Белгілерді талдау →</button><button class="ghost-btn" id="clearMessage" data-i18n="clear">Тазалау</button></div>
+        <div id="scanResult" class="result-panel hidden" aria-live="polite"></div>
+      </div>
+      <div class="info-strip"><b data-i18n="honestTitle">Бұл нұсқа қалай жұмыс істейді?</b><p data-i18n="honestScanner">Қазір сканер бірнеше тілдегі қауіп индикаторларын ережелер арқылы іздейді. Бұл толыққанды генеративті AI емес. Нақты AI модулін кейін сервер арқылы қауіпсіз қосамыз.</p></div>
+    </section>
+
+    <section class="page" id="page-link">
+      <div class="page-heading"><div class="eyebrow">URL INTELLIGENCE</div><h1>Link Checker</h1><p data-i18n="linkIntro">Сілтеменің құрылымындағы күмәнді белгілерді тексер.</p></div>
+      <div class="content-card">
+        <label for="urlInput" data-i18n="urlLabel">Тексерілетін сілтеме</label>
+        <input id="urlInput" type="text" autocomplete="off" placeholder="https://example.com">
+        <div class="field-note" data-i18n="urlHint">Сілтемені ашпа. Тек мәтінін осында қой.</div>
+        <button class="primary-btn" id="checkUrl" data-i18n="checkUrl">Сілтемені тексеру →</button>
+        <div id="urlResult" class="result-panel hidden" aria-live="polite"></div>
+      </div>
+      <div class="info-strip"><b data-i18n="linkLimitTitle">Маңызды шектеу</b><p data-i18n="linkLimit">Бұл прототип доменнің құрылымын ғана бағалайды. Ол сайттың нақты бедел базасын тексермейді. HTTPS болуы сайттың қауіпсіз екенін білдірмейді.</p></div>
+    </section>
+
+    <section class="page" id="page-screenshot">
+      <div class="page-heading"><div class="eyebrow">IMAGE REVIEW</div><h1 data-i18n="shotTitle">Screenshot Analysis</h1><p data-i18n="shotIntro">Күмәнді хабарламаның скриншотын таңда.</p></div>
+      <div class="content-card">
+        <label class="upload-zone" for="imageInput"><span class="upload-symbol">＋</span><b data-i18n="uploadTitle">Суретті жүктеу</b><small data-i18n="uploadHint">PNG, JPG немесе WEBP · 8 MB дейін</small><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <div id="imagePreviewWrap" class="preview-wrap hidden"><img id="imagePreview" alt="Жүктелген скриншот"><button class="ghost-btn" id="removeImage" data-i18n="removeImage">Суретті алып тастау</button></div>
+        <div class="field-note" data-i18n="ocrNote">Бұл бірінші нұсқада суретті көру және мәтінді қолмен енгізу қолжетімді. OCR мәтін тану модулі келесі кезеңде қосылады.</div>
+        <label for="ocrText" data-i18n="recognizedText">Скриншоттағы мәтін (қолмен енгізу)</label>
+        <textarea id="ocrText" data-i18n-placeholder="ocrPlaceholder" placeholder="Скриншоттағы хабарламаны осында көшір..."></textarea>
+        <button class="primary-btn" id="analyzeScreenshot" data-i18n="analyzeShot">Мәтінді тексеру →</button>
+        <div id="shotResult" class="result-panel hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-sos">
+      <div class="page-heading"><div class="eyebrow">EMERGENCY GUIDE</div><h1>SOS Assistant</h1><p data-i18n="sosIntro">Егер алаяққа тап болдым деп ойласаң, сабыр сақтап, жағдайыңа сәйкес әрекет ет.</p></div>
+      <div class="sos-alert"><span>!</span><div><b data-i18n="sosUrgent">Ақшаң немесе банк деректерің қауіпте ме?</b><p data-i18n="sosUrgentText">Бірінші кезекте банктің ресми қосымшасы немесе картаның артындағы нөмір арқылы банкке хабарлас.</p></div></div>
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="chooseCase">ЖАҒДАЙДЫ ТАҢДА</div><h2 data-i18n="whatHappened">Не болды?</h2></div></div>
+      <div class="sos-options">
+        <button class="sos-option" data-case="card"><span>💳</span><b data-i18n="caseCard">Карта деректерін беріп қойдым</b><i>→</i></button>
+        <button class="sos-option" data-case="code"><span>🔐</span><b data-i18n="caseCode">SMS-кодты айтып қойдым</b><i>→</i></button>
+        <button class="sos-option" data-case="link"><span>🔗</span><b data-i18n="caseLink">Күмәнді сілтемені аштым</b><i>→</i></button>
+        <button class="sos-option" data-case="money"><span>💸</span><b data-i18n="caseMoney">Ақша аударып қойдым</b><i>→</i></button>
+        <button class="sos-option" data-case="account"><span>👤</span><b data-i18n="caseAccount">Аккаунтымды жоғалтып алдым</b><i>→</i></button>
+      </div>
+      <div id="sosAdvice" class="content-card hidden" aria-live="polite"></div>
+      <div class="info-strip"><b data-i18n="sosCautionTitle">Ескерту</b><p data-i18n="sosCaution">Бұл жалпы ақпараттық нұсқаулық. Нақты жағдайда банктің, платформаның және Қазақстанның ресми органдарының нұсқауларын орында.</p></div>
+    </section>
+  </main>
+</div>
+<script src="js/i18n.js"></script>
+<script src="js/scanner.js"></script>
+<script src="js/link-checker.js"></script>
+<script src="js/sos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
